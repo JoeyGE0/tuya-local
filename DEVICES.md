@@ -716,6 +716,7 @@
 - Atorch AT2PL energy monitoring breaker switch (also working for GR2PWS)
 - Atorch AT4PW energy monitor
 - Atorch DT20HBW DC battery monitor
+- Atorch BW600 electronic load / battery capacity tester
 - Aulifants SMES200 energy monitoring breaker switch
 - Avidsen Soria Karst-400 and MI-400 solar inverters
 - CBI Astute smart controller breaker switch
