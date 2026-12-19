@@ -1,0 +1,295 @@
+name: Electronic load tester
+products:
+  - id: 1tdki3ux74q1sgoi
+    manufacturer: Atorch
+    model: BW600
+entities:
+  - entity: switch
+    name: Load
+    icon: "mdi:battery-arrow-down"
+    dps:
+      - id: 104
+        type: boolean
+        name: switch
+  - entity: sensor
+    class: voltage
+    dps:
+      - id: 101
+        type: integer
+        name: sensor
+        unit: V
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: sensor
+    class: current
+    dps:
+      - id: 102
+        type: integer
+        name: sensor
+        unit: A
+        class: measurement
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    class: power
+    dps:
+      - id: 103
+        type: integer
+        name: sensor
+        unit: W
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: sensor
+    name: Capacity
+    icon: "mdi:battery-charging-high"
+    dps:
+      - id: 105
+        type: integer
+        name: sensor
+        unit: mAh
+        class: total_increasing
+  - entity: sensor
+    class: energy
+    dps:
+      - id: 106
+        type: integer
+        name: sensor
+        unit: Wh
+        class: total_increasing
+        mapping:
+          - scale: 100
+  - entity: sensor
+    name: CPU temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 113
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: Fan temperature
+    class: temperature
+    dps:
+      - id: 114
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: External temperature
+    class: temperature
+    dps:
+      - id: 118
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: select
+    name: Mode
+    icon: "mdi:tune-variant"
+    dps:
+      - id: 108
+        type: string
+        name: option
+        mapping:
+          - dps_val: CC
+            value: CC (constant current)
+          - dps_val: CV
+            value: CV (constant voltage)
+          - dps_val: CR
+            value: CR (constant resistance)
+          - dps_val: CP
+            value: CP (constant power)
+          - dps_val: BRT
+            value: BRT
+          - dps_val: PT
+            value: PT
+          - dps_val: CRT
+            value: CT
+          - dps_val: D_C_D
+            value: CDC
+          - dps_val: D_C_D_C_D
+            value: CDCDC
+  - entity: number
+    name: Setpoint
+    icon: "mdi:knob"
+    dps:
+      - id: 109
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 10000000
+        mapping:
+          - scale: 100
+  - entity: number
+    name: Discharge stop voltage
+    class: voltage
+    category: config
+    dps:
+      - id: 112
+        type: integer
+        name: value
+        unit: V
+        range:
+          min: 80
+          max: 25000
+        mapping:
+          - scale: 100
+  - entity: number
+    name: Charging stop voltage
+    class: voltage
+    category: config
+    dps:
+      - id: 111
+        type: integer
+        name: value
+        unit: V
+        range:
+          min: 120
+          max: 25000
+        mapping:
+          - scale: 100
+  - entity: number
+    name: Charging stop current
+    class: current
+    category: config
+    dps:
+      - id: 120
+        type: integer
+        name: value
+        unit: A
+        range:
+          min: 0
+          max: 2500
+        mapping:
+          - scale: 100
+  - entity: number
+    name: Time limited discharge
+    class: duration
+    category: config
+    icon: "mdi:timer-outline"
+    dps:
+      - id: 110
+        type: integer
+        name: value
+        unit: h
+        range:
+          min: 0
+          max: 9959
+        mapping:
+          - scale: 100
+  - entity: number
+    name: Fan over-temperature protection
+    class: temperature
+    category: config
+    dps:
+      - id: 121
+        type: integer
+        name: value
+        unit: C
+        range:
+          min: 40
+          max: 150
+  - entity: number
+    name: Probe over-temperature protection
+    class: temperature
+    category: config
+    dps:
+      - id: 117
+        type: integer
+        name: value
+        unit: C
+        range:
+          min: 0
+          max: 150
+  - entity: select
+    name: Battery capacity group
+    category: config
+    icon: "mdi:battery-sync"
+    dps:
+      - id: 116
+        type: string
+        name: option
+        mapping:
+          - dps_val: Bat01
+            value: Bat01
+          - dps_val: Bat02
+            value: Bat02
+          - dps_val: Bat03
+            value: Bat03
+          - dps_val: Bat04
+            value: Bat04
+          - dps_val: Bat05
+            value: Bat05
+          - dps_val: Bat06
+            value: Bat06
+          - dps_val: Bat07
+            value: Bat07
+          - dps_val: Bat08
+            value: Bat08
+          - dps_val: Bat09
+            value: Bat09
+          - dps_val: Bat10
+            value: Bat10
+          - dps_val: CDC01
+            value: CDC01
+          - dps_val: CDC02
+            value: CDC02
+          - dps_val: CDC03
+            value: CDC03
+          - dps_val: CDCDC01
+            value: CDCDC01
+          - dps_val: CDCDC02
+            value: CDCDC02
+          - dps_val: CDCDC03
+            value: CDCDC03
+          - dps_val: CDCDC04
+            value: CDCDC04
+          - dps_val: CDCDC05
+            value: CDCDC05
+  - entity: number
+    name: Screen brightness
+    icon: "mdi:brightness-6"
+    category: config
+    dps:
+      - id: 107
+        type: integer
+        name: value
+        range:
+          min: 1
+          max: 9
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 115
+        type: boolean
+        name: lock
+        optional: true
+  - entity: switch
+    name: Clear mAh and Wh
+    icon: "mdi:eraser"
+    category: config
+    dps:
+      - id: 119
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Real-time refresh
+    icon: "mdi:refresh"
+    category: config
+    dps:
+      - id: 122
+        type: boolean
+        name: switch
